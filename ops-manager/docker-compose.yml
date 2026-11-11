@@ -397,6 +397,24 @@ services:
     networks:
       main:
 
-         
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    container_name: otel-collector
+    command:
+      - --config=/etc/otelcol-contrib/config.yaml
+    volumes:
+      - ./otel_config.yaml:/etc/otelcol-contrib/config.yaml:ro
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+      - "55679:55679"
+      - "8889:8889"
+    networks:
+      main:
+        aliases:
+          - otel-collector
+          - otel-collector.om.internal
+          - otel-collector.alt.internal
+
 networks:
   main:

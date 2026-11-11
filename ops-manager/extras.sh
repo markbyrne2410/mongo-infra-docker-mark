@@ -1,6 +1,6 @@
 #!/bin/bash
 echo Please choose some extras: 
-platform_options=("pause" "un-pause" "more-servers" "oplog" "blockstore" "proxy" "load-balancer" "smtp" "s3" "kmip" "rustfs-S3" "clean" "Quit")
+platform_options=("pause" "un-pause" "more-servers" "oplog" "blockstore" "proxy" "load-balancer" "smtp" "s3" "kmip" "rustfs-S3" "otel-collector" "clean" "Quit")
 select opt in "${platform_options[@]}"
 do
   case $opt in
@@ -109,6 +109,16 @@ do
       echo " - To set the immutable-snapshot-store buckets Protection Mode to GOVERNANCE/COMPLIANCE and to set the Retention Period, set this from the RustFS UI http://localhost:9001." 
       echo "     - Refer to RustFS documentation https://github.com/rustfs/docs.rustfs.com/blob/main/content/fr/administration/data/object/object-lock.md "
       break
+      ;;
+    otel-collector)
+      echo " "
+      echo " "
+      echo " - Starting OpenTelemetry Collector on otel-collector.om.internal:4317"
+      echo " - Add the following Setting:Valueto your Monitoring Agent config to enable OpenTelemetry metrics collection:"
+      echo "    -  otelConfig:{"enabled":true,"metricsExportIntervalSec":30,"backends":[{"endpoint":"http://otel-collector.om.internal:4318"}]}       "   
+      echo " - Endpoint for Prometheus metrics scraping is http://otel-collector.om.internal:8889/metrics. View metrics locally on http://localhost:8889/metrics"
+      docker compose up -d otel-collector
+      break
       ;; 
     clean)
       echo "cleaning up s3 data"
@@ -139,7 +149,7 @@ do
           
       echo "Removing all containers"
       docker compose down
-      docker image rm ops-manager-ops ops-manager-node1 ops-manager-node2 ops-manager-node3 metadata s3 smtp lb proxy blockstore oplog rustfs rustfs-init 2>&1
+      docker image rm ops-manager-ops ops-manager-node1 ops-manager-node2 ops-manager-node3 metadata s3 smtp lb proxy blockstore oplog rustfs rustfs-init otel-collector 2>&1
       break
       ;;
     Quit)
