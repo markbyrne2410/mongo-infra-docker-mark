@@ -115,7 +115,7 @@ do
       echo " "
       echo " - Starting OpenTelemetry Collector on otel-collector.om.internal:4317"
       echo " - Add the following Setting:Valueto your Monitoring Agent config to enable OpenTelemetry metrics collection:"
-      echo "    -  otelConfig:{"enabled":true,"metricsExportIntervalSec":30,"backends":[{"endpoint":"http://otel-collector.om.internal:4318"}]}       "   
+      echo '    -  otelConfig:{"enabled":true,"metricsExportIntervalSec":30,"backends":[{"endpoint":"http://otel-collector.om.internal:4318"}]}       '   
       echo " - Endpoint for Prometheus metrics scraping is http://otel-collector.om.internal:8889/metrics. View metrics locally on http://localhost:8889/metrics"
       docker compose up -d otel-collector
       break
